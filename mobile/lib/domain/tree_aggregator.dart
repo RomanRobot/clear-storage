@@ -3,10 +3,6 @@ import 'entry.dart';
 
 /// Aggregates a flat list of [Entry] objects into a [DirectoryNode] tree and
 /// computes rolled-up directory sizes.
-///
-/// TODO: Replace Dart implementation with Go binding via dart:ffi / gomobile
-///       once the platform binding layer is wired up. The interface boundary is
-///       [aggregate] / [topNDirs] — swap body only.
 class TreeAggregator {
   /// Builds a directory tree from [entries] rooted at [rootPath].
   DirectoryNode aggregate(List<Entry> entries, String rootPath) {

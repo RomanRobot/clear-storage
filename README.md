@@ -26,7 +26,6 @@ Presentation  →  Application  →  Domain
 | Infrastructure | `mobile/lib/infrastructure/` | AndroidScannerAdapter, SqliteStorage |
 | Presentation | `mobile/lib/presentation/` | ScanController, ScanScreen |
 | DI | `mobile/lib/di/` | CompositionRoot |
-| Go engine | `go/engine/` | Aggregation logic + tests |
 
 ---
 
@@ -58,7 +57,6 @@ ScanScreen
 
 - [Flutter](https://flutter.dev/docs/get-started/install) ≥ 3.19
 - Android SDK with API 24+ emulator or physical device
-- [Go](https://go.dev/dl/) ≥ 1.21 (for engine tests only)
 
 ### Flutter app
 
@@ -66,13 +64,6 @@ ScanScreen
 cd mobile
 flutter pub get
 flutter run
-```
-
-### Go engine tests
-
-```bash
-cd go/engine
-go test ./... -v
 ```
 
 ---
@@ -139,35 +130,14 @@ platform adapter behind `ScannerPort`.
 
 ---
 
-## Go Engine
-
-`go/engine/` contains pure Go aggregation logic mirroring the Dart
-`TreeAggregator`. It includes:
-
-- `models.go` — `Entry`, `DirectoryNode`, `Summary`
-- `aggregator.go` — `Aggregate()`, `TopNDirs()`, `BuildSummary()` (public API)
-- `aggregator_test.go` — unit tests
-
-**TODO**: Wire Go aggregation into Dart via `dart:ffi` / `gomobile` binding.
-The interface boundary is `BuildSummary(entries, rootPath, topN)` — once the
-binding is set up, swap the Dart `TreeAggregator` body to call through FFI.
-
----
-
 ## Test Suite
 
 | Test file | Covers |
 |---|---|
 | `mobile/test/tree_aggregator_test.dart` | TreeAggregator size rollup + topN |
 | `mobile/test/run_scan_use_case_test.dart` | RunScanUseCase orchestration (mocked ports) |
-| `go/engine/aggregator_test.go` | Go aggregation correctness |
 
 Run Flutter tests:
 ```bash
 cd mobile && flutter test
-```
-
-Run Go tests:
-```bash
-cd go/engine && go test ./... -v
 ```
